@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #101110;
+  --color-charcoal: #1B1C1B;
+  --color-charcoal-elevated: #222422;
+  --color-accent: #EBCB45;
+  --color-accent-hover: #F2D65D;
+  --color-ivory: #F2F2ED;
+  --color-muted: #9C9E98;
+  --color-subtle: #6E706A;
+  --color-border-hairline: #2A2C2A;
+  --color-critical: #E5534B;
+  --color-warning: #EBCB45;
+  --color-healthy: #4CAF7A;
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #101110;
+    color: #F2F2ED;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle industrial blueprint grid */
+.industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 242, 237, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 242, 237, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.industrial-grid-dense {
+  background-image:
+    linear-gradient(to right, rgba(242, 242, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 242, 237, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hero-radial-mask {
+  mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, #000 35%, transparent 100%);
+}
+
+/* Subtle diagonal industrial hatch band for section contrast */
+.diagonal-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(242, 242, 237, 0.022),
+    rgba(242, 242, 237, 0.022) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+/* Soft ambient golden glow behind primary CTAs */
+.btn-accent-glow {
+  box-shadow: 0 0 0 1px rgba(235, 203, 69, 0.4), 0 8px 28px -8px rgba(235, 203, 69, 0.42);
+}
+
+.btn-accent-glow:hover {
+  box-shadow: 0 0 0 1px rgba(235, 203, 69, 0.65), 0 10px 34px -6px rgba(235, 203, 69, 0.52);
+}
+
+/* Tabular numerals for KPIs, tables, and charts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101110;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E302E;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #404340;
+}
+
+/* Subtle floating isometric inventory boxes in hero edges */
+@keyframes iso-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes iso-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes iso-drift-stack {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.iso-float-a {
+  animation: iso-drift-a 8.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.iso-float-b {
+  animation: iso-drift-b 10.4s ease-in-out -2.6s infinite;
+  will-change: transform;
+}
+
+.iso-float-d {
+  animation: iso-drift-b 7.6s ease-in-out -1.4s infinite;
+  will-change: transform;
+}
+
+.iso-float-stack {
+  animation: iso-drift-stack 9.8s ease-in-out -3.1s infinite;
+  will-change: transform;
+}
+
+/* Slow understated mechanical gear rotation behind hero boxes */
+@keyframes gear-rotate-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gear-rotate-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.gear-spin-cw {
+  animation: gear-rotate-cw 72s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.gear-spin-ccw {
+  animation: gear-rotate-ccw 58s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-float-a,
+  .iso-float-b,
+  .iso-float-d,
+  .iso-float-stack,
+  .gear-spin-cw,
+  .gear-spin-ccw {
+    animation: none !important;
+    transform: none !important;
+  }
+}
