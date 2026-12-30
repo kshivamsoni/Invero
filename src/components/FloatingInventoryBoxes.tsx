@@ -171,35 +171,43 @@ function OpenBox({
       <line x1="56" y1="23" x2="56" y2="46" stroke="#2F322D" strokeWidth="0.9" />
       <path d="M36 43 L56 34 L76 43" stroke="#232522" strokeWidth="0.8" />
 
-      {/* Industrial part nestled inside the open box */}
+      {/* Industrial parts fill the carton behind its front flaps. */}
       {withPart === 'bearing' && (
-        <g
-          transform="translate(48, 36) rotate(-10) scale(.8)"
-          stroke="#EBCB45"
-          strokeOpacity={Math.min(0.88, strokeOpacity * 1.45)}
-          strokeWidth="1.1"
-        >
-          <ellipse cx="0" cy="0" rx="10" ry="6.5" fill="#171916" />
-          <ellipse cx="0" cy="0" rx="4.5" ry="2.8" fill="#0B0C0B" />
-          <circle cx="-7.2" cy="0" r="0.95" fill="#EBCB45" stroke="none" />
-          <circle cx="7.2" cy="0" r="0.95" fill="#EBCB45" stroke="none" />
-          <circle cx="0" cy="-4.7" r="0.95" fill="#EBCB45" stroke="none" />
-          <circle cx="0" cy="4.7" r="0.95" fill="#EBCB45" stroke="none" />
-        </g>
-      )}
-
-      {withPart === 'bearing' && (
-        <g
-          transform="translate(67, 36) rotate(55) scale(.65)"
-          stroke="#C2C6BC"
-          strokeOpacity={Math.min(0.88, strokeOpacity * 1.5)}
-          strokeWidth="1.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M-3 -3 V10 L3 10 V-3" fill="#1B1D1A" />
-          <path d="M-7 -7 L-4 -11 H4 L7 -7 L4 -3 H-4 Z" fill="#292B23" />
-          <path d="M-3 1 L3 3 M-3 5 L3 7" stroke="#EBCB45" />
+        <g strokeLinecap="round" strokeLinejoin="round">
+          {[
+            { x: 44, y: 32, angle: -18 },
+            { x: 65, y: 32, angle: 15 },
+            { x: 53, y: 42, angle: -8 },
+          ].map(({ x, y, angle }) => (
+            <g key={x} transform={`translate(${x} ${y}) rotate(${angle})`}>
+              <ellipse cx="0" cy="2" rx="7.2" ry="4.7" fill="#24271F" stroke="#777B68" strokeWidth="1" />
+              <ellipse cx="0" cy="0" rx="7.2" ry="4.7" fill="#303329" stroke="#EBCB45" strokeWidth="1" />
+              <ellipse cx="0" cy="0" rx="3.1" ry="2" fill="#101110" stroke="#A6A991" strokeWidth=".8" />
+              <path d="M-5 0h1 M4 0h1 M0 -3.6v.8 M0 2.8v.8" stroke="#EBCB45" strokeWidth="1" />
+            </g>
+          ))}
+          {[
+            { x: 36, y: 39, angle: 55 },
+            { x: 71, y: 41, angle: -55 },
+            { x: 58, y: 30, angle: 30 },
+          ].map(({ x, y, angle }) => (
+            <g key={x} transform={`translate(${x} ${y}) rotate(${angle}) scale(.65)`} stroke="#BFC3B4" strokeWidth="1.2">
+              <path d="M-2.5 -1 V9 L0 11 2.5 9 V-1" fill="#303329" />
+              <path d="M-5 -6 L-2.5 -9 H2.5 L5 -6 2.5 -2 H-2.5 Z" fill="#454839" />
+              <path d="M-2.5 2 L2.5 4 M-2.5 6 L2.5 8" stroke="#EBCB45" />
+            </g>
+          ))}
+          {[
+            { x: 39, y: 44 },
+            { x: 65, y: 46 },
+            { x: 76, y: 36 },
+          ].map(({ x, y }) => (
+            <g key={x} transform={`translate(${x} ${y})`} stroke="#D3B95B" strokeWidth=".85">
+              <path d="M-4.5 0 -2 -3 2 -3 4.5 0 4.5 2 -2 4 -4.5 2 Z" fill="#343729" />
+              <path d="M-4.5 0 -2 -3 2 -3 4.5 0 2 2 -2 2 Z" fill="#52523A" />
+              <ellipse cx="0" cy="-.4" rx="1.8" ry="1.2" fill="#101110" />
+            </g>
+          ))}
         </g>
       )}
       {withPart === 'bolt' && (
