@@ -23,7 +23,7 @@ def e2e_client(tmp_path: Path):
     """Isolated SQLite database for full end-to-end workflow integration testing."""
     clear_forecast_cache()
     reset_cache_stats()
-    db_path = tmp_path / "e2e_inventoro.db"
+    db_path = tmp_path / "e2e_invero.db"
     engine = create_engine(
         f"sqlite:///{db_path.as_posix()}",
         connect_args={"check_same_thread": False},
@@ -55,7 +55,7 @@ def e2e_client(tmp_path: Path):
     engine.dispose()
 
 
-def test_complete_inventoro_workflow_e2e(e2e_client: TestClient):
+def test_complete_invero_workflow_e2e(e2e_client: TestClient):
     # 1. Health & reproducible demo dataset check
     health = e2e_client.get("/api/health")
     assert health.status_code == 200

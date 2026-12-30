@@ -288,7 +288,7 @@ def test_draft_lifecycle_and_csv_export(client: TestClient):
     csv_res = client.get("/api/reorders/drafts/export.csv")
     assert csv_res.status_code == 200
     assert "text/csv" in csv_res.headers["content-type"]
-    assert "inventoro-purchase-drafts.csv" in csv_res.headers["content-disposition"]
+    assert "invero-purchase-drafts.csv" in csv_res.headers["content-disposition"]
     body = csv_res.text
     assert "DRAFT - HUMAN REVIEW" in body
     assert draft["draft_number"] in body

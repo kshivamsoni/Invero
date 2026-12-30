@@ -45,7 +45,7 @@ export function Navbar({
             type="button"
             onClick={() => handleSelect('home')}
             className="cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBCB45]/60"
-            aria-label="Go to Inventoro home"
+            aria-label="Go to Invero home"
           >
             <Logo />
           </button>

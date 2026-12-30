@@ -104,7 +104,7 @@ export function DashboardPage({
       const message =
         err instanceof Error
           ? err.message
-          : 'Unable to reach the Inventoro API backend.'
+          : 'Unable to reach the Invero API backend.'
       setError(message)
     } finally {
       setIsLoading(false)

@@ -6,9 +6,9 @@ export function Logo({ compact = false }: LogoProps) {
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
       <img
-        src="/inventoro-logo.png"
-        alt="Inventoro"
-        width={275}
+        src="/invero-logo.png"
+        alt="Invero"
+        width={197}
         height={96}
         className={compact ? 'h-7 w-auto' : 'h-9 w-auto'}
       />

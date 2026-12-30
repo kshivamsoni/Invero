@@ -1,4 +1,4 @@
-# Inventoro — 3-Minute Hackathon Demo Script
+# Invero — 3-Minute Hackathon Demo Script
 
 **Event**: NIT Jamshedpur Industry 4.0 Hackathon · Problem Statement 017  
 **Snapshot Date**: December 28, 2026 (reproducible seeded dataset)

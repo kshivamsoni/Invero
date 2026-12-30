@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://inventoro-api.vercel.app/api/:path*"
+      "destination": "https://invero-api.vercel.app/api/:path*"
     }
   ]
 }

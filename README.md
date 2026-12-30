@@ -1,9 +1,9 @@
-# Inventoro
+# Invero
 
 **AI-Powered Inventory Intelligence & Early Warning System**  
 Built for the **NIT Jamshedpur Industry 4.0 Hackathon (Problem Statement 017)**.
 
-Inventoro helps manufacturing teams monitor critical shop-floor components (bearings, bolts, seals, drive belts, filters), forecast depletion with strictly causal time-series evaluation, flag lead-time-aware shortages before lines stop, plan MOQ/pack-aware draft reorders, and stress-test supply disruptions in a read-only What-if Simulator.
+Invero helps manufacturing teams monitor critical shop-floor components (bearings, bolts, seals, drive belts, filters), forecast depletion with strictly causal time-series evaluation, flag lead-time-aware shortages before lines stop, plan MOQ/pack-aware draft reorders, and stress-test supply disruptions in a read-only What-if Simulator.
 
 > For the 3-minute judge presentation script and step-by-step walkthrough, see [DEMO.md](DEMO.md).
 
@@ -39,7 +39,7 @@ FastAPI Backend (Port 8000)
   │     ├── replenishment.py (Lead time + review demand, MOQ & pack rounding, PO dedup)
   │     ├── simulator.py     (Detached in-memory clones — zero SQLite writes)
   │     └── cache.py         (Thread-safe signature-keyed forecast cache + invalidation)
-  └── SQLite (backend/inventoro.db via SQLAlchemy 2.x)
+  └── SQLite (backend/invero.db via SQLAlchemy 2.x)
         ├── suppliers
         ├── components
         ├── consumption_history
@@ -64,7 +64,7 @@ python -m venv backend\.venv
 backend\.venv\Scripts\Activate.ps1
 pip install -r backend\requirements.txt
 
-# Start backend (auto-creates & seeds backend\inventoro.db)
+# Start backend (auto-creates & seeds backend\invero.db)
 uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
 ```
 

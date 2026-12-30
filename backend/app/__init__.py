@@ -1,1 +1,1 @@
-"""Inventoro Stage 2 Backend Package."""
+"""Invero Stage 2 Backend Package."""

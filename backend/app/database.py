@@ -6,9 +6,12 @@ from sqlalchemy import create_engine, event, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_DB_PATH = (Path("/tmp") / "inventoro.db") if os.getenv("VERCEL") else (BACKEND_DIR / "inventoro.db")
+DEFAULT_DB_PATH = (Path("/tmp") / "invero.db") if os.getenv("VERCEL") else (BACKEND_DIR / "invero.db")
+# Keep using an existing local database after the rename.
+if not os.getenv("VERCEL") and not DEFAULT_DB_PATH.exists() and (BACKEND_DIR / "inventoro.db").exists():
+    DEFAULT_DB_PATH = BACKEND_DIR / "inventoro.db"
 
-DATABASE_URL = os.getenv("INVENTORO_DATABASE_URL", f"sqlite:///{DEFAULT_DB_PATH.as_posix()}")
+DATABASE_URL = os.getenv("INVERO_DATABASE_URL") or os.getenv("INVENTORO_DATABASE_URL") or f"sqlite:///{DEFAULT_DB_PATH.as_posix()}"
 
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1)

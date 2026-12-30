@@ -1,5 +1,5 @@
 """
-Reset backend/inventoro.db to the clean, reproducible Stage 8 hackathon demo dataset.
+Reset backend/invero.db to the clean, reproducible Stage 8 hackathon demo dataset.
 
 Usage:
     backend\.venv\Scripts\python.exe backend\reset_demo_db.py

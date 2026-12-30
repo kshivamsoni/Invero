@@ -164,7 +164,7 @@ def export_drafts_csv(db: Session = Depends(get_db)) -> Response:
         content=csv_bytes,
         media_type="text/csv; charset=utf-8",
         headers={
-            "Content-Disposition": 'attachment; filename="inventoro-purchase-drafts.csv"'
+            "Content-Disposition": 'attachment; filename="invero-purchase-drafts.csv"'
         },
     )
 

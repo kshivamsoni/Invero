@@ -17,7 +17,7 @@ from app.seed import seed_database  # noqa: E402
 
 @pytest.fixture()
 def client(tmp_path: Path):
-    test_db_path = tmp_path / "test_inventoro.db"
+    test_db_path = tmp_path / "test_invero.db"
     engine = create_engine(
         f"sqlite:///{test_db_path.as_posix()}",
         connect_args={"check_same_thread": False},

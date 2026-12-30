@@ -122,7 +122,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           {/* Short description */}
           <p className="mt-6 max-w-2xl text-[16px] leading-[1.65] text-[#9C9E98] sm:text-[17.5px]">
-            Inventoro is an AI-powered Inventory Intelligence and Early Warning System built
+            Invero is an AI-powered Inventory Intelligence and Early Warning System built
             for manufacturing teams to monitor component depletion, flag lead-time risks,
             and plan replenishment before lines run dry.
           </p>

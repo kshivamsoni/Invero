@@ -25,9 +25,9 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Inventoro API",
+    title="Invero API",
     description=(
-        "Stage 2 backend for Inventoro — Industry 4.0 Inventory Intelligence "
+        "Stage 2 backend for Invero — Industry 4.0 Inventory Intelligence "
         "and Early Warning System (NIT Jamshedpur Hackathon, Problem Statement 017)."
     ),
     version="0.2.0",
@@ -42,7 +42,7 @@ default_origins = [
 ]
 extra_origins = [
     origin.strip()
-    for origin in os.getenv("INVENTORO_CORS_ORIGINS", "").split(",")
+    for origin in (os.getenv("INVERO_CORS_ORIGINS") or os.getenv("INVENTORO_CORS_ORIGINS", "")).split(",")
     if origin.strip()
 ]
 
@@ -69,7 +69,7 @@ def health_check() -> dict[str, object]:
     return {
         "status": "ok",
         "stage": "8",
-        "service": "inventoro-api",
+        "service": "invero-api",
         "forecast_cache": get_cache_stats(),
     }
 
