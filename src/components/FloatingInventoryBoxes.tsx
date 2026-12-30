@@ -160,7 +160,6 @@ function BoxParts() {
       </defs>
       {parts.map(({ kind, x, y, angle, scale }, index) => (
         <g key={index} transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
-          <ellipse cx="1.4" cy="3.7" rx="7.6" ry="3.2" fill="#050605" opacity=".65" />
           {kind === 'bearing' && (
             <>
               <path d="M-7.6 0 V2.5 A7.6 4.8 0 0 0 7.6 2.5 V0Z" fill={edge} stroke="#535846" strokeWidth=".65" />
