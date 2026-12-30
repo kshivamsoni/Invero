@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 interface OpenBoxProps {
   className?: string
   size?: number
@@ -122,6 +124,76 @@ function MechanicalGear({
   )
 }
 
+function BoxParts() {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const steel = `url(#${id}-steel)`
+  const edge = `url(#${id}-edge)`
+  const parts = [
+    { kind: 'bearing', x: 46, y: 30, angle: -18, scale: 0.95 },
+    { kind: 'nut', x: 64, y: 29, angle: 12, scale: 0.9 },
+    { kind: 'bolt', x: 56, y: 31, angle: 55, scale: 0.8 },
+    { kind: 'bearing', x: 73, y: 37, angle: 18, scale: 0.8 },
+    { kind: 'nut', x: 38, y: 39, angle: -12, scale: 0.9 },
+    { kind: 'bolt', x: 48, y: 39, angle: 62, scale: 0.85 },
+    { kind: 'nut', x: 64, y: 43, angle: 8, scale: 0.95 },
+    { kind: 'bolt', x: 53, y: 44, angle: -62, scale: 0.75 },
+    { kind: 'nut', x: 48, y: 47, angle: 20, scale: 0.7 },
+  ]
+
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <defs>
+        <linearGradient id={`${id}-steel`} x1="0%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stopColor="#F4EACB" />
+          <stop offset="24%" stopColor="#A7A895" />
+          <stop offset="45%" stopColor="#E0D5A9" />
+          <stop offset="67%" stopColor="#777B69" />
+          <stop offset="86%" stopColor="#C9BB83" />
+          <stop offset="100%" stopColor="#656957" />
+        </linearGradient>
+        <linearGradient id={`${id}-edge`} x1="0%" y1="0%" x2="100%" y2="15%">
+          <stop offset="0%" stopColor="#414638" />
+          <stop offset="32%" stopColor="#888B70" />
+          <stop offset="58%" stopColor="#4B5140" />
+          <stop offset="100%" stopColor="#292D25" />
+        </linearGradient>
+      </defs>
+      {parts.map(({ kind, x, y, angle, scale }, index) => (
+        <g key={index} transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
+          <ellipse cx="1.4" cy="3.7" rx="7.6" ry="3.2" fill="#050605" opacity=".65" />
+          {kind === 'bearing' && (
+            <>
+              <path d="M-7.6 0 V2.5 A7.6 4.8 0 0 0 7.6 2.5 V0Z" fill={edge} stroke="#535846" strokeWidth=".65" />
+              <ellipse rx="7.6" ry="4.8" fill={steel} stroke="#D9C77D" strokeWidth=".8" />
+              <ellipse rx="4.9" ry="3.1" fill="#555A48" stroke="#F0DEA0" strokeWidth=".65" />
+              <ellipse cy=".45" rx="3.2" ry="1.9" fill="#11140F" stroke="#8D906F" strokeWidth=".6" />
+              <path d="M-6.2 -1.8 Q-3.5 -4.4 1 -4 M3.6 3.6 Q5.5 3 6.4 1.5" fill="none" stroke="#FFF1B5" strokeWidth=".7" />
+            </>
+          )}
+          {kind === 'nut' && (
+            <>
+              <path d="M-5.7 -1 L0 2.4 5.7 -1 V2.4 L0 5.8 -5.7 2.4Z" fill={edge} stroke="#6B7058" strokeWidth=".65" />
+              <path d="M-5.7 -1 L-2.8 -4.2 2.8 -4.2 5.7 -1 2.8 2.1 -2.8 2.1Z" fill={steel} stroke="#D5C17B" strokeWidth=".75" />
+              <ellipse cy="-1" rx="2.5" ry="1.6" fill="#171A13" stroke="#84866A" strokeWidth=".7" />
+              <path d="M-5 -1.7 L-2.6 -3.7 2.3 -3.7 M0 2.4 V5.2" stroke="#ECE0A7" strokeWidth=".55" fill="none" />
+            </>
+          )}
+          {kind === 'bolt' && (
+            <>
+              <path d="M-2.6 -3 V8 Q0 10 2.6 8 V-3Z" fill={edge} stroke="#A8A68A" strokeWidth=".7" />
+              <path d="M-2.5 1 L2.5 2.5 M-2.5 3 L2.5 4.5 M-2.5 5 L2.5 6.5 M-2.2 7 L2 8.3" stroke="#D6C68D" strokeWidth=".7" />
+              <path d="M-5.7 -6.3 L-2.8 -3 2.8 -3 5.7 -6.3 V-3 L2.8 .1 -2.8 .1 -5.7 -3Z" fill={edge} stroke="#777C62" strokeWidth=".7" />
+              <path d="M-5.7 -6.3 L-2.8 -9.2 2.8 -9.2 5.7 -6.3 2.8 -3.6 -2.8 -3.6Z" fill={steel} stroke="#E1CF89" strokeWidth=".8" />
+              <path d="M-4.7 -6.7 L-2.3 -8.6 2.2 -8.6" stroke="#FFF0AF" strokeWidth=".65" fill="none" />
+            </>
+          )}
+        </g>
+      ))}
+    </g>
+  )
+}
+
+
 function OpenBox({
   className = '',
   size = 90,
@@ -171,45 +243,8 @@ function OpenBox({
       <line x1="56" y1="23" x2="56" y2="46" stroke="#2F322D" strokeWidth="0.9" />
       <path d="M36 43 L56 34 L76 43" stroke="#232522" strokeWidth="0.8" />
 
-      {/* Industrial parts fill the carton behind its front flaps. */}
-      {withPart === 'bearing' && (
-        <g strokeLinecap="round" strokeLinejoin="round">
-          {[
-            { x: 44, y: 32, angle: -18 },
-            { x: 65, y: 32, angle: 15 },
-            { x: 53, y: 42, angle: -8 },
-          ].map(({ x, y, angle }) => (
-            <g key={x} transform={`translate(${x} ${y}) rotate(${angle})`}>
-              <ellipse cx="0" cy="2" rx="7.2" ry="4.7" fill="#24271F" stroke="#777B68" strokeWidth="1" />
-              <ellipse cx="0" cy="0" rx="7.2" ry="4.7" fill="#303329" stroke="#EBCB45" strokeWidth="1" />
-              <ellipse cx="0" cy="0" rx="3.1" ry="2" fill="#101110" stroke="#A6A991" strokeWidth=".8" />
-              <path d="M-5 0h1 M4 0h1 M0 -3.6v.8 M0 2.8v.8" stroke="#EBCB45" strokeWidth="1" />
-            </g>
-          ))}
-          {[
-            { x: 36, y: 39, angle: 55 },
-            { x: 71, y: 41, angle: -55 },
-            { x: 58, y: 30, angle: 30 },
-          ].map(({ x, y, angle }) => (
-            <g key={x} transform={`translate(${x} ${y}) rotate(${angle}) scale(.65)`} stroke="#BFC3B4" strokeWidth="1.2">
-              <path d="M-2.5 -1 V9 L0 11 2.5 9 V-1" fill="#303329" />
-              <path d="M-5 -6 L-2.5 -9 H2.5 L5 -6 2.5 -2 H-2.5 Z" fill="#454839" />
-              <path d="M-2.5 2 L2.5 4 M-2.5 6 L2.5 8" stroke="#EBCB45" />
-            </g>
-          ))}
-          {[
-            { x: 39, y: 44 },
-            { x: 65, y: 46 },
-            { x: 76, y: 36 },
-          ].map(({ x, y }) => (
-            <g key={x} transform={`translate(${x} ${y})`} stroke="#D3B95B" strokeWidth=".85">
-              <path d="M-4.5 0 -2 -3 2 -3 4.5 0 4.5 2 -2 4 -4.5 2 Z" fill="#343729" />
-              <path d="M-4.5 0 -2 -3 2 -3 4.5 0 2 2 -2 2 Z" fill="#52523A" />
-              <ellipse cx="0" cy="-.4" rx="1.8" ry="1.2" fill="#101110" />
-            </g>
-          ))}
-        </g>
-      )}
+      {withPart === 'bearing' && <BoxParts />}
+
       {withPart === 'bolt' && (
         <g
           transform="translate(56, 35) rotate(22)"
