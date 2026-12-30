@@ -174,7 +174,7 @@ function OpenBox({
       {/* Industrial part nestled inside the open box */}
       {withPart === 'bearing' && (
         <g
-          transform="translate(56, 36) rotate(-10)"
+          transform="translate(48, 36) rotate(-10) scale(.8)"
           stroke="#EBCB45"
           strokeOpacity={Math.min(0.88, strokeOpacity * 1.45)}
           strokeWidth="1.1"
@@ -188,6 +188,20 @@ function OpenBox({
         </g>
       )}
 
+      {withPart === 'bearing' && (
+        <g
+          transform="translate(67, 36) rotate(55) scale(.65)"
+          stroke="#C2C6BC"
+          strokeOpacity={Math.min(0.88, strokeOpacity * 1.5)}
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M-3 -3 V10 L3 10 V-3" fill="#1B1D1A" />
+          <path d="M-7 -7 L-4 -11 H4 L7 -7 L4 -3 H-4 Z" fill="#292B23" />
+          <path d="M-3 1 L3 3 M-3 5 L3 7" stroke="#EBCB45" />
+        </g>
+      )}
       {withPart === 'bolt' && (
         <g
           transform="translate(56, 35) rotate(22)"
