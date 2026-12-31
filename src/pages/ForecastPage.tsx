@@ -41,6 +41,7 @@ import {
 import { ComponentSelector } from '../components/ComponentSelector'
 import { KpiCard } from '../components/KpiCard'
 import { StatusBadge } from '../components/StatusBadge'
+import { useTheme } from '../context/ThemeContext'
 
 interface ForecastPageProps {
   initialComponentSlug?: string
@@ -139,6 +140,18 @@ export function ForecastPage({
   initialComponentSlug,
   onSelectComponentSlug,
 }: ForecastPageProps) {
+  const { isLight } = useTheme()
+  const chartColors = {
+    grid: isLight ? '#E6DFD1' : '#262826',
+    axisStroke: isLight ? '#DDD6C6' : '#2A2C2A',
+    tick: isLight ? '#62605A' : '#8E908B',
+    bar: isLight ? '#4D4B45' : '#6E726B',
+    barCursor: isLight ? 'rgba(24,24,24,0.05)' : 'rgba(242,242,237,0.04)',
+    cursorLine: isLight ? '#B5AC96' : '#3E413C',
+    accent: isLight ? '#C28A00' : '#EBCB45',
+    accentFill: isLight ? '#F4C542' : '#EBCB45',
+    dotBg: isLight ? '#FFFCF4' : '#101110',
+  }
   const [components, setComponents] = useState<InventoryComponent[]>([])
   const [selectedSlug, setSelectedSlug] = useState<string>(initialComponentSlug ?? '')
   const [horizon, setHorizon] = useState<ForecastHorizon>(14)
@@ -516,28 +529,28 @@ export function ForecastPage({
                         data={historicalChartData}
                         margin={{ top: 10, right: 16, left: -12, bottom: 4 }}
                       >
-                        <CartesianGrid stroke="#262826" strokeDasharray="3 3" vertical={false} />
+                        <CartesianGrid stroke={chartColors.grid} strokeDasharray="3 3" vertical={false} />
                         <XAxis
                           dataKey="label"
-                          stroke="#6E706A"
-                          tick={{ fill: '#8E908B', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                          stroke={chartColors.tick}
+                          tick={{ fill: chartColors.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                           tickLine={false}
-                          axisLine={{ stroke: '#2A2C2A' }}
+                          axisLine={{ stroke: chartColors.axisStroke }}
                           minTickGap={26}
                         />
                         <YAxis
-                          stroke="#6E706A"
-                          tick={{ fill: '#8E908B', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                          stroke={chartColors.tick}
+                          tick={{ fill: chartColors.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                           tickLine={false}
                           axisLine={false}
                         />
                         <Tooltip
                           content={<HistoricalTooltip unit={forecast.unit} />}
-                          cursor={{ fill: 'rgba(242,242,237,0.04)' }}
+                          cursor={{ fill: chartColors.barCursor }}
                         />
                         <Bar
                           dataKey="unitsConsumed"
-                          fill="#6E726B"
+                          fill={chartColors.bar}
                           radius={[3, 3, 0, 0]}
                           maxBarSize={24}
                         />
@@ -589,23 +602,23 @@ export function ForecastPage({
                       >
                         <defs>
                           <linearGradient id="demandPredFill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="#EBCB45" stopOpacity={0.22} />
-                            <stop offset="95%" stopColor="#EBCB45" stopOpacity={0.01} />
+                            <stop offset="5%" stopColor={chartColors.accentFill} stopOpacity={isLight ? 0.28 : 0.22} />
+                            <stop offset="95%" stopColor={chartColors.accentFill} stopOpacity={0.02} />
                           </linearGradient>
                         </defs>
-                        <CartesianGrid stroke="#262826" strokeDasharray="3 3" vertical={false} />
+                        <CartesianGrid stroke={chartColors.grid} strokeDasharray="3 3" vertical={false} />
                         <XAxis
                           dataKey="label"
-                          stroke="#6E706A"
+                          stroke={chartColors.tick}
                           padding={{ left: 6, right: 12 }}
-                          tick={{ fill: '#8E908B', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                          tick={{ fill: chartColors.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                           tickLine={false}
-                          axisLine={{ stroke: '#2A2C2A' }}
+                          axisLine={{ stroke: chartColors.axisStroke }}
                           minTickGap={26}
                         />
                         <YAxis
-                          stroke="#6E706A"
-                          tick={{ fill: '#8E908B', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                          stroke={chartColors.tick}
+                          tick={{ fill: chartColors.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                           tickLine={false}
                           axisLine={false}
                         />
@@ -616,26 +629,26 @@ export function ForecastPage({
                               selectedKey={forecast.selectedModelKey}
                             />
                           }
-                          cursor={{ stroke: '#3E413C', strokeDasharray: '3 3' }}
+                          cursor={{ stroke: chartColors.cursorLine, strokeDasharray: '3 3' }}
                         />
                         <Area
                           type="monotone"
                           dataKey="predictedDemand"
-                          stroke="#EBCB45"
+                          stroke={chartColors.accent}
                           strokeWidth={2.25}
                           fill="url(#demandPredFill)"
-                          dot={horizon <= 14 ? { r: 2.5, fill: '#EBCB45', strokeWidth: 0 } : false}
-                          activeDot={{ r: 4.5, fill: '#EBCB45', stroke: '#101110', strokeWidth: 2 }}
+                          dot={horizon <= 14 ? { r: 2.5, fill: chartColors.accent, strokeWidth: 0 } : false}
+                          activeDot={{ r: 4.5, fill: chartColors.accent, stroke: chartColors.dotBg, strokeWidth: 2 }}
                         />
                         {forecast.dataSufficiency === 'sufficient' && (
                           <Line
                             type="monotone"
                             dataKey="alternateDemand"
-                            stroke="#8E908B"
+                            stroke={chartColors.tick}
                             strokeWidth={1.5}
                             strokeDasharray="4 4"
                             dot={false}
-                            activeDot={{ r: 3.5, fill: '#8E908B' }}
+                            activeDot={{ r: 3.5, fill: chartColors.tick }}
                           />
                         )}
                       </ComposedChart>

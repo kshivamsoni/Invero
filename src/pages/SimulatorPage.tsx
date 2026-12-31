@@ -41,6 +41,7 @@ import {
 } from '../types/inventory'
 import { ComponentSelector } from '../components/ComponentSelector'
 import { StatusBadge } from '../components/StatusBadge'
+import { useTheme } from '../context/ThemeContext'
 
 interface SimTooltipProps {
   active?: boolean
@@ -132,6 +133,18 @@ function DeltaPill({ value, suffix = '', invertGood = false }: { value: number; 
 }
 
 export function SimulatorPage() {
+  const { isLight } = useTheme()
+  const chartColors = {
+    grid: isLight ? '#E6DFD1' : '#262826',
+    axisStroke: isLight ? '#DDD6C6' : '#2A2C2A',
+    tick: isLight ? '#62605A' : '#8E908B',
+    cursor: isLight ? '#B5AC96' : '#3E413C',
+    baseline: isLight ? '#181818' : '#C8C9C3',
+    scenario: isLight ? '#C28A00' : '#EBCB45',
+    scenarioFill: isLight ? '#F4C542' : '#EBCB45',
+    safety: isLight ? '#B42318' : '#E5534B',
+    dotBg: isLight ? '#FFFCF4' : '#101110',
+  }
   const [components, setComponents] = useState<InventoryComponent[]>([])
   const [presets, setPresets] = useState<ScenarioPreset[]>([])
 
@@ -792,60 +805,60 @@ export function SimulatorPage() {
                     >
                       <defs>
                         <linearGradient id="scenarioAreaFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#EBCB45" stopOpacity={0.2} />
-                          <stop offset="95%" stopColor="#EBCB45" stopOpacity={0.01} />
+                          <stop offset="5%" stopColor={chartColors.scenarioFill} stopOpacity={isLight ? 0.28 : 0.2} />
+                          <stop offset="95%" stopColor={chartColors.scenarioFill} stopOpacity={0.02} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid stroke="#262826" strokeDasharray="3 3" vertical={false} />
+                      <CartesianGrid stroke={chartColors.grid} strokeDasharray="3 3" vertical={false} />
                       <XAxis
                         dataKey="label"
-                        stroke="#6E706A"
+                        stroke={chartColors.tick}
                         padding={{ left: 6, right: 14 }}
-                        tick={{ fill: '#8E908B', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                        tick={{ fill: chartColors.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                         tickLine={false}
-                        axisLine={{ stroke: '#2A2C2A' }}
+                        axisLine={{ stroke: chartColors.axisStroke }}
                         minTickGap={28}
                       />
                       <YAxis
-                        stroke="#6E706A"
+                        stroke={chartColors.tick}
                         domain={[0, chartYMax]}
-                        tick={{ fill: '#8E908B', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                        tick={{ fill: chartColors.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                         tickLine={false}
                         axisLine={false}
                       />
                       <Tooltip
                         content={<SimChartTooltip unit={result.chartComponent.unit} />}
-                        cursor={{ stroke: '#3E413C', strokeDasharray: '3 3' }}
+                        cursor={{ stroke: chartColors.cursor, strokeDasharray: '3 3' }}
                       />
                       <ReferenceLine
                         y={result.chartComponent.safetyStock}
-                        stroke="#E5534B"
-                        strokeOpacity={0.7}
+                        stroke={chartColors.safety}
+                        strokeOpacity={0.75}
                         strokeDasharray="3 4"
                       />
                       <ReferenceLine
                         y={result.chartComponent.reorderPoint}
-                        stroke="#EBCB45"
-                        strokeOpacity={0.45}
+                        stroke={chartColors.scenario}
+                        strokeOpacity={isLight ? 0.68 : 0.45}
                         strokeDasharray="5 5"
                       />
                       <Line
                         type="monotone"
                         dataKey="baselineStock"
-                        stroke="#C8C9C3"
+                        stroke={chartColors.baseline}
                         strokeWidth={2}
                         strokeDasharray="5 4"
                         dot={false}
-                        activeDot={{ r: 4, fill: '#F2F2ED', stroke: '#101110', strokeWidth: 2 }}
+                        activeDot={{ r: 4, fill: chartColors.baseline, stroke: chartColors.dotBg, strokeWidth: 2 }}
                       />
                       <Area
                         type="monotone"
                         dataKey="scenarioStock"
-                        stroke="#EBCB45"
+                        stroke={chartColors.scenario}
                         strokeWidth={2.5}
                         fill="url(#scenarioAreaFill)"
                         dot={false}
-                        activeDot={{ r: 4.5, fill: '#EBCB45', stroke: '#101110', strokeWidth: 2 }}
+                        activeDot={{ r: 4.5, fill: chartColors.scenario, stroke: chartColors.dotBg, strokeWidth: 2 }}
                       />
                     </ComposedChart>
                   </ResponsiveContainer>

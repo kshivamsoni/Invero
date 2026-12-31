@@ -20,6 +20,7 @@ import {
 } from '../types/inventory'
 import { ComponentSelector } from './ComponentSelector'
 import { StatusBadge } from './StatusBadge'
+import { useTheme } from '../context/ThemeContext'
 
 interface StockDepletionChartProps {
   components: InventoryComponent[]
@@ -135,6 +136,21 @@ export function StockDepletionChart({
   onSelectComponent,
   onOpenForecastPage,
 }: StockDepletionChartProps) {
+  const { isLight } = useTheme()
+  const chartColors = {
+    grid: isLight ? '#E6DFD1' : '#262826',
+    axisStroke: isLight ? '#DDD6C6' : '#2A2C2A',
+    tick: isLight ? '#62605A' : '#8E908B',
+    cursor: isLight ? '#B5AC96' : '#3E413C',
+    todayLine: isLight ? '#9A9486' : '#464944',
+    actual: isLight ? '#181818' : '#F2F2ED',
+    projected: isLight ? '#C28A00' : '#EBCB45',
+    projectedFill: isLight ? '#F4C542' : '#EBCB45',
+    po: isLight ? '#166534' : '#4CAF7A',
+    poLabel: isLight ? '#166534' : '#73D29C',
+    safety: isLight ? '#B42318' : '#E5534B',
+    dotBg: isLight ? '#FFFCF4' : '#101110',
+  }
   const data = buildForecastDepletionChartData(
     selectedComponent,
     forecast,
@@ -305,29 +321,29 @@ export function StockDepletionChart({
           <ComposedChart data={data} margin={{ top: 14, right: 28, left: -12, bottom: 4 }}>
             <defs>
               <linearGradient id="actualFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#F2F2ED" stopOpacity={0.14} />
-                <stop offset="95%" stopColor="#F2F2ED" stopOpacity={0.01} />
+                <stop offset="5%" stopColor={chartColors.actual} stopOpacity={isLight ? 0.1 : 0.14} />
+                <stop offset="95%" stopColor={chartColors.actual} stopOpacity={0.01} />
               </linearGradient>
               <linearGradient id="projectedFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#EBCB45" stopOpacity={0.22} />
-                <stop offset="95%" stopColor="#EBCB45" stopOpacity={0.01} />
+                <stop offset="5%" stopColor={chartColors.projectedFill} stopOpacity={isLight ? 0.28 : 0.22} />
+                <stop offset="95%" stopColor={chartColors.projectedFill} stopOpacity={0.02} />
               </linearGradient>
             </defs>
-            <CartesianGrid stroke="#262826" strokeDasharray="3 3" vertical={false} />
+            <CartesianGrid stroke={chartColors.grid} strokeDasharray="3 3" vertical={false} />
             <XAxis
               dataKey="label"
-              stroke="#6E706A"
+              stroke={chartColors.tick}
               padding={{ left: 6, right: 14 }}
-              tick={{ fill: '#8E908B', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+              tick={{ fill: chartColors.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
               tickLine={false}
-              axisLine={{ stroke: '#2A2C2A' }}
+              axisLine={{ stroke: chartColors.axisStroke }}
               interval="preserveStartEnd"
               minTickGap={28}
             />
             <YAxis
-              stroke="#6E706A"
+              stroke={chartColors.tick}
               domain={[0, yMax]}
-              tick={{ fill: '#8E908B', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+              tick={{ fill: chartColors.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
               tickLine={false}
               axisLine={false}
             />
@@ -339,16 +355,16 @@ export function StockDepletionChart({
                   safetyStock={selectedComponent.safetyStock}
                 />
               }
-              cursor={{ stroke: '#3E413C', strokeDasharray: '3 3' }}
+              cursor={{ stroke: chartColors.cursor, strokeDasharray: '3 3' }}
             />
             <ReferenceLine
               x="Today"
-              stroke="#464944"
+              stroke={chartColors.todayLine}
               strokeDasharray="4 4"
               label={{
                 value: 'TODAY',
                 position: 'insideTopRight',
-                fill: '#8E908B',
+                fill: chartColors.tick,
                 fontSize: 10,
                 fontFamily: 'JetBrains Mono, monospace',
               }}
@@ -357,13 +373,13 @@ export function StockDepletionChart({
               <ReferenceLine
                 key={poPt.label}
                 x={poPt.label}
-                stroke="#4CAF7A"
-                strokeOpacity={0.7}
+                stroke={chartColors.po}
+                strokeOpacity={0.75}
                 strokeDasharray="3 3"
                 label={{
                   value: `+${poPt.incomingPoQty} PO`,
                   position: 'insideTopLeft',
-                  fill: '#73D29C',
+                  fill: chartColors.poLabel,
                   fontSize: 10,
                   fontFamily: 'JetBrains Mono, monospace',
                 }}
@@ -371,30 +387,30 @@ export function StockDepletionChart({
             ))}
             <ReferenceLine
               y={selectedComponent.reorderPoint}
-              stroke="#EBCB45"
-              strokeOpacity={0.55}
+              stroke={chartColors.projected}
+              strokeOpacity={isLight ? 0.72 : 0.55}
               strokeDasharray="5 5"
             />
             <ReferenceLine
               y={selectedComponent.safetyStock}
-              stroke="#E5534B"
-              strokeOpacity={0.7}
+              stroke={chartColors.safety}
+              strokeOpacity={0.75}
               strokeDasharray="3 4"
             />
             <Area
               type="monotone"
               dataKey="actualStock"
-              stroke="#F2F2ED"
+              stroke={chartColors.actual}
               strokeWidth={2}
               fill="url(#actualFill)"
               connectNulls={false}
-              dot={{ r: 2.5, fill: '#F2F2ED', strokeWidth: 0 }}
-              activeDot={{ r: 4.5, fill: '#F2F2ED', stroke: '#101110', strokeWidth: 2 }}
+              dot={{ r: 2.5, fill: chartColors.actual, strokeWidth: 0 }}
+              activeDot={{ r: 4.5, fill: chartColors.actual, stroke: chartColors.dotBg, strokeWidth: 2 }}
             />
             <Area
               type="monotone"
               dataKey="projectedStock"
-              stroke="#EBCB45"
+              stroke={chartColors.projected}
               strokeWidth={2.25}
               strokeDasharray="6 4"
               fill="url(#projectedFill)"
@@ -408,15 +424,15 @@ export function StockDepletionChart({
                       cx={props.cx}
                       cy={props.cy}
                       r={4.5}
-                      fill="#4CAF7A"
-                      stroke="#101110"
+                      fill={chartColors.po}
+                      stroke={chartColors.dotBg}
                       strokeWidth={2}
                     />
                   )
                 }
                 return <g key={`empty-${props.index}`} />
               }}
-              activeDot={{ r: 4.5, fill: '#EBCB45', stroke: '#101110', strokeWidth: 2 }}
+              activeDot={{ r: 4.5, fill: chartColors.projected, stroke: chartColors.dotBg, strokeWidth: 2 }}
             />
             <Line
               type="monotone"

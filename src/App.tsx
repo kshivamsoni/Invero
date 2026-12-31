@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
+import { PageLoader } from './components/PageLoader'
 import { HomePage } from './pages/HomePage'
 import { DashboardPage } from './pages/DashboardPage'
 import { ForecastPage } from './pages/ForecastPage'
@@ -91,6 +92,7 @@ export function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#101110] text-[#F2F2ED]">
+      <PageLoader />
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
